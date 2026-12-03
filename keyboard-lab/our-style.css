@@ -1,0 +1,53 @@
+/* STUDENT FILE 2/2. Scope every selector to #keyboard.design.
+ * Keep the fixed keyboard area and the target/transcription unchanged.
+ * The initial design intentionally matches the independent baseline.
+ */
+#keyboard.design .key {
+  /* Experiment with key dimensions, colour, layout and interaction feedback. */
+}
+
+/* Mudar a cor da tecla a, apenas no desenho experimental. */
+#keyboard.design .key[data-letter="a"] {
+    background-color: #c5e1c9;
+    border-color: #36704b;
+}
+
+#keyboard.design .key[data-letter="e"] {
+    background-color: #c5e1c9;
+    border-color: #36704b;
+}
+
+#keyboard.design .key[data-letter="o"] {
+    background-color: #c5e1c9;
+    border-color: #36704b;
+}
+
+#keyboard.design .key[data-letter="s"] {
+    background-color: #c5e1c9;
+    border-color: #36704b;
+}
+
+#keyboard.design .key[data-letter="r"] {
+    background-color: #c5e1c9;
+    border-color: #36704b;
+}
+
+#keyboard.design .key[data-letter="i"] {
+    background-color: #c5e1c9;
+    border-color: #36704b;
+}
+
+#keyboard.design .key[data-letter="n"] {
+    background-color: #c5e1c9;
+    border-color: #36704b;
+}
+
+#keyboard.design .key[data-letter="d"] {
+    background-color: #c5e1c9;
+    border-color: #36704b;
+
+}
+
+#keyboard.design .key[data-letter]:active {
+    background-color: #91bd99;
+}

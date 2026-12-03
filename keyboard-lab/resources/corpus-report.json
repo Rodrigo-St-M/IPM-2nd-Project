@@ -1,0 +1,467 @@
+{
+  "sourceLines": 535,
+  "eligible": 446,
+  "training": 74,
+  "practice": 24,
+  "evaluation": 348,
+  "matchedPairs": 174,
+  "pairsPerStratum": [
+    64,
+    53,
+    57
+  ],
+  "lengthCuts": [
+    28,
+    35
+  ],
+  "maxPairLengthDifference": 2,
+  "maxPairWordDifference": 1,
+  "characterTotalVariation": 0.009179901645374211,
+  "excluded": [
+    {
+      "line": 3,
+      "text": "ao rico mil amigos se deparam ao pobre seus irmaos o desamparam",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 8,
+      "text": "rei morto rei posto",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 19,
+      "text": "sogro e sogra milho e feijao so dao resultado debaixo do chao",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 34,
+      "text": "casaras amansaras",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 40,
+      "text": "contas sao contas",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 41,
+      "text": "gato que nunca comeu azeite quando o come se lambuza",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 52,
+      "text": "biscoito de freirafanga de trigo",
+      "reason": "corrupted word join"
+    },
+    {
+      "line": 54,
+      "text": "quem anda de boca aberta ou entra mosca ou sai asneira",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 58,
+      "text": "quem nao age conforme pensa comeca a pensar conforme age",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 64,
+      "text": "quem te fala mal de outra pessoa falara mal de ti tambem",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 67,
+      "text": "um olho no burro e outro no cigano",
+      "reason": "ethnic stereotype"
+    },
+    {
+      "line": 72,
+      "text": "o seu a seu dono",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 78,
+      "text": "querer e poder",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 85,
+      "text": "passarinhos e pardaisnao sao todos iguais",
+      "reason": "corrupted word join"
+    },
+    {
+      "line": 96,
+      "text": "nao facas aos outros o que nao gostas que te facam a ti",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 101,
+      "text": "se mal jantas e pior ceias minguantes as carnes e crescentes as veias",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 102,
+      "text": "o que arde cura",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 103,
+      "text": "gordura e formosura",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 105,
+      "text": "quem ovos vende e galinhas nao tem de algum lado eles vem",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 108,
+      "text": "mais depressa se apanha um mentiroso que um coxo",
+      "reason": "disability stereotype"
+    },
+    {
+      "line": 109,
+      "text": "o calado e o melhor",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 116,
+      "text": "quem parte e reparte e nao fica com a maior parte ou e tolo ou nao tem arte",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 130,
+      "text": "o trabalho da saude",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 133,
+      "text": "trabalho de menino e pouco quem nao o aproveita e louco",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 142,
+      "text": "alma ate almeida",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 143,
+      "text": "antes a minha face com fome amarela que vergonha nela",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 150,
+      "text": "quem acha guarda",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 163,
+      "text": "se nao chover pelo sao mateus guarda as ovelhas que os borregos nao sao teus",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 180,
+      "text": "vaose os aneis ficam os dedos",
+      "reason": "corrupted word join"
+    },
+    {
+      "line": 183,
+      "text": "a galinha do vizinho e sempre mais gorda do que a nossa",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 184,
+      "text": "do mal o menos",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 190,
+      "text": "penso logo existo",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 194,
+      "text": "homem muito perfumado e rima de pe quebrado",
+      "reason": "gender stereotype"
+    },
+    {
+      "line": 195,
+      "text": "quem anda a chuva molhase",
+      "reason": "corrupted word join"
+    },
+    {
+      "line": 197,
+      "text": "quem cala consente",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 198,
+      "text": "jantar tarde e cear cedo tiram a merenda de permeio",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 205,
+      "text": "parar e morrer",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 206,
+      "text": "nao ha mal que sempre dure nem bem que se nao acabe",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 210,
+      "text": "a minha esposa tem um bom fisico",
+      "reason": "non-proverb intrusion"
+    },
+    {
+      "line": 216,
+      "text": "se o gato nao come o bife ou o gato nao e gato ou o bife nao e bife",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 224,
+      "text": "quem esta no convento e que sabe o que lhe vai dentro",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 227,
+      "text": "entre marido e mulher nunca metas a colher",
+      "reason": "domestic-violence framing"
+    },
+    {
+      "line": 245,
+      "text": "mulher doente mulher para sempre",
+      "reason": "gender stereotype"
+    },
+    {
+      "line": 249,
+      "text": "vamos por partes",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 254,
+      "text": "lenha verde pouco acende e quem muito dorme pouco aprende",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 258,
+      "text": "quem cabritos vende e cabras nao tem de algures lhe vem",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 269,
+      "text": "olha para ti e ficate por ai",
+      "reason": "corrupted word join"
+    },
+    {
+      "line": 274,
+      "text": "ai de quem de mim mal diz pior de quem mo chega ao nariz",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 288,
+      "text": "diz o roto ao nu",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 293,
+      "text": "quem casa quer casa",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 296,
+      "text": "a uniao faz a forca",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 303,
+      "text": "a laranja de manha e ouro a tarde e prata e a noite mata",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 311,
+      "text": "um dia nao sao dias",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 314,
+      "text": "por uma besta dar um coice nao se lhe corta uma perna",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 317,
+      "text": "quem promete deve",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 320,
+      "text": "o vinho faz bem aos homens quando sao as mulheres que o bebem",
+      "reason": "gender stereotype"
+    },
+    {
+      "line": 331,
+      "text": "a roupa suja lavase em casa",
+      "reason": "corrupted word join"
+    },
+    {
+      "line": 333,
+      "text": "nao ha sabado sem sol domingo sem missa nem segunda sem preguica",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 335,
+      "text": "as palavras sao como as cerejas vem umas atras das outras",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 343,
+      "text": "pai nao tiveste diabo te fizeste",
+      "reason": "family stereotype"
+    },
+    {
+      "line": 361,
+      "text": "nao ao derramamento de sangue",
+      "reason": "non-proverb intrusion"
+    },
+    {
+      "line": 367,
+      "text": "burro velho nao aprende linguas",
+      "reason": "age stereotype"
+    },
+    {
+      "line": 368,
+      "text": "em roma se romano",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 371,
+      "text": "em terra de cegos quem tem um olho e rei",
+      "reason": "disability stereotype"
+    },
+    {
+      "line": 374,
+      "text": "quando o mar bate na rocha quem se lixa e o mechilhao",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 378,
+      "text": "onde esta galo nao canta galinha",
+      "reason": "gender stereotype"
+    },
+    {
+      "line": 385,
+      "text": "gosto da humanidade",
+      "reason": "non-proverb intrusion"
+    },
+    {
+      "line": 398,
+      "text": "o automovel nunca substituira o cavalo",
+      "reason": "non-proverb intrusion"
+    },
+    {
+      "line": 405,
+      "text": "bem se canta na se mas e quem e",
+      "reason": "malformed phrase"
+    },
+    {
+      "line": 420,
+      "text": "as tres e de vez",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 424,
+      "text": "quem nasce torto tarde ou nunca se endireita",
+      "reason": "disability stereotype"
+    },
+    {
+      "line": 425,
+      "text": "quem espera por sapatos de defunto toda a vida anda descalco",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 432,
+      "text": "o que e nosso vem pararnos a mao",
+      "reason": "corrupted word join"
+    },
+    {
+      "line": 439,
+      "text": "papagaio teme maleitas porque nao lhe dao amendoas confeitas",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 444,
+      "text": "mais vale perder um minuto na vida que a vida num minuto",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 462,
+      "text": "quanto mais me bates mais gosto de ti",
+      "reason": "violence framing"
+    },
+    {
+      "line": 484,
+      "text": "dos fracos nao reza a historia",
+      "reason": "demeaning framing"
+    },
+    {
+      "line": 491,
+      "text": "nunca pude estudar direito",
+      "reason": "non-proverb intrusion"
+    },
+    {
+      "line": 492,
+      "text": "a boca do ambicioso so se fecha com terra de sepultura",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 498,
+      "text": "es a unica mulher da minha vida",
+      "reason": "non-proverb intrusion"
+    },
+    {
+      "line": 500,
+      "text": "por mais santo que seja o dia a panela tem que ferver",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 504,
+      "text": "a galinha da minha vizinha e sempre melhor que a minha",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 512,
+      "text": "so trabalha quem nao sabe fazer mais nada",
+      "reason": "non-proverb intrusion"
+    },
+    {
+      "line": 516,
+      "text": "para baixo todos os santos ajudam para cima e que as coisas mudam",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 519,
+      "text": "em casa onde nao ha pao todos ralham e ninguem tem razao",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 520,
+      "text": "cautelas e caldos de galinha nunca fizeram mal a ninguem",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 529,
+      "text": "aprender ate morrer",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 533,
+      "text": "tempo e dinheiro",
+      "reason": "outside 20–50 characters"
+    },
+    {
+      "line": 535,
+      "text": "levantarei os caidos e oprimirei os grandes",
+      "reason": "non-proverb intrusion"
+    }
+  ]
+}
