@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Grupo 03 — Justificação das alterações</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 9.4pt; line-height: 1.33; color: #1d2a24; margin: 0; }
+  h1 { font-size: 15pt; margin: 0 0 1mm; color: #1f4d39; }
+  .sub { color: #556; margin: 0 0 3mm; font-size: 9pt; }
+  h2 { font-size: 11pt; color: #1f4d39; margin: 3.5mm 0 1.2mm; border-bottom: 1px solid #c9d8ce; padding-bottom: .6mm; }
+  p { margin: 0 0 1.6mm; }
+  .figs { display: flex; gap: 4mm; }
+  figure { margin: 0; flex: 1; }
+  figcaption { font-size: 8.3pt; color: #445; margin-top: .8mm; }
+  .wrap { position: relative; }
+  .wrap img { width: 100%; display: block; border: 1px solid #ccd; }
+  .tag { position: absolute; background: #c0392b; color: #fff; font-weight: 700; font-size: 8pt;
+         width: 4.6mm; height: 4.6mm; border-radius: 50%; text-align: center; line-height: 4.6mm; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.6pt; }
+  th, td { border: 1px solid #c9d8ce; padding: 1.1mm 1.5mm; vertical-align: top; text-align: left; }
+  th { background: #e8f0ea; width: 21mm; }
+  .hyp { background: #eef5f0; border-left: 3px solid #36704b; padding: 1.6mm 2.4mm; margin: 1mm 0 2mm; }
+  .todo { background: #fff3b0; padding: 0 1mm; }
+  .page2 { break-before: page; }
+  ul { margin: 0 0 1.6mm 4.5mm; padding: 0; }
+  li { margin-bottom: .6mm; }
+</style>
+</head>
+<body>
+
+<h1>Projeto B — Justificação das alterações</h1>
+<p class="sub">Grupo 03 · Versão avaliada: <b>g03-sugestoes-v1</b> · Ficheiros alterados: our-script.js, our-style.css</p>
+
+<h2>Referência e proposta</h2>
+<div class="figs">
+  <figure>
+    <div class="wrap"><img src="img/kb_baseline.png" alt="Teclado QWERTY de referência"></div>
+    <figcaption><b>Referência</b> (QWERTY fixo, não alterado).</figcaption>
+  </figure>
+  <figure>
+    <div class="wrap">
+      <img src="img/kb_design.png" alt="Teclado proposto com barra de sugestões">
+      <span class="tag" style="left:1%; top:12%">1</span>
+      <span class="tag" style="left:93.5%; top:12%">2</span>
+      <span class="tag" style="left:0.6%; top:44%">3</span>
+    </div>
+    <figcaption><b>Proposta</b>, depois de escrever «quem c». <b>1</b> barra com 3 sugestões; <b>2</b> ao escolher, a palavra é completada e o espaço é inserido; <b>3</b> espaço entre linhas reduzido (9→5 px), teclas iguais.</figcaption>
+  </figure>
+</div>
+
+<h2>Hipótese do grupo</h2>
+<div class="hyp">Esperamos que uma <b>barra com três sugestões de palavras</b> reduza o <b>número de cliques por carácter</b> e aumente a <b>velocidade (PPM)</b>, porque um clique completa a palavra e insere o espaço, substituindo várias teclas, podendo aumentar o <b>tempo de procura visual</b> e as <b>correções</b> quando se escolhe uma palavra errada.</div>
+
+<h2>Alteração 1 — Barra de sugestões de palavras</h2>
+<table>
+  <tr><th>Problema</th><td>Com rato, cada letra obriga a um movimento e um clique. Os provérbios repetem muitas palavras (<i>quem, que, nao, de, cada…</i>), mas no QWERTY é preciso escrevê-las letra a letra.</td></tr>
+  <tr><th>Modificação</th><td>No <code>init</code>, contam-se as palavras das <b>74 frases de treino</b> (<code>KeyboardCorpus.training</code>). No <code>update</code>, mostram-se as 3 palavras mais frequentes que começam pelo prefixo da palavra atual. Clicar chama <code>api.replaceLastWord</code>. Nunca se usa a frase-alvo nem as frases de avaliação.</td></tr>
+  <tr><th>Princípio</th><td>Menos ações físicas (modelo KLM: menos <i>pointing</i> e cliques). <b>Reconhecer em vez de recordar</b> a ortografia. <b>Lei de Fitts</b>: cada sugestão ocupa ~30% da largura, um alvo largo e fácil de atingir.</td></tr>
+  <tr><th>Efeito e medida</th><td>Menos <b>cliques por carácter</b>, calculados na análise a partir da coluna <code>actions</code> do CSV e do comprimento de <code>typed</code>, e mais <code>wpm</code>. A utilização mede-se com <code>extra_suggestion_selections</code>. Numa estimativa offline (apenas para este documento, nunca usada pelo teclado), 46% das palavras das frases de avaliação aparecem nas sugestões em algum momento, o que permite poupar até <b>≈15% dos cliques em letras</b> se forem sempre escolhidas.</td></tr>
+  <tr><th>Custos</th><td>É preciso olhar para a barra depois de cada letra, o que pode anular o ganho. A barra fica longe da linha inferior, logo o movimento é maior (Fitts). Só há 255 palavras de treino, e muitas palavras nunca são sugeridas. As sugestões mudam a cada letra, e uma palavra errada obriga a apagar.</td></tr>
+  <tr><th>Nos testes</th><td>Num teste interno com um punhado de frases (não incluído no estudo), as sugestões foram usadas em cada uma delas (1 a 4 por frase), mas também houve correções com Apagar (0 a 4 por frase). Por isso acrescentámos <code>extra_backspaces</code>.</td></tr>
+</table>
+
+<h2>Alteração 2 — Espaço automático após a sugestão</h2>
+<table>
+  <tr><th>Problema</th><td>Na primeira versão, depois de escolher a palavra era preciso clicar em Espaço. Isso anulava parte da poupança: uma ação extra por cada palavra.</td></tr>
+  <tr><th>Modificação</th><td>O mesmo clique faz <code>replaceLastWord(palavra)</code> e depois <code>insert(' ')</code>. O evento <code>suggestion_selected</code> é registado antes da edição. Na coluna <code>actions</code>, este clique conta como 2 edições (substituição + espaço). Por isso, na análise, cliques = <code>actions</code> − <code>extra_suggestion_selections</code>.</td></tr>
+  <tr><th>Princípio</th><td>Ao escolher uma palavra completa, a intenção é terminá-la, por isso o sistema faz o passo seguinte. Menos uma ação por palavra.</td></tr>
+  <tr><th>Efeito e medida</th><td>Menos cliques por carácter. Logo a seguir aparecem as palavras mais frequentes no início de palavra (<i>quem, o, nao</i>).</td></tr>
+  <tr><th>Custos</th><td>Para corrigir uma sugestão errada é preciso apagar também o espaço (mais um <code>backspace</code>, medido em <code>extra_backspaces</code>).</td></tr>
+</table>
+
+<div class="page2"></div>
+
+<h2>Alteração 3 — Espaçamento vertical para caber na área fixa</h2>
+<table>
+  <tr><th>Problema</th><td>A área do teclado tem altura fixa (300 px). Com a barra de 36 px, as quatro linhas de teclas deixavam de caber.</td></tr>
+  <tr><th>Modificação</th><td>No CSS, o <code>gap</code> vertical de <code>#keyboard.design</code> passou de 9 para 5 px. As linhas mantêm 49 px (<code>flex: 0 0 49px</code>), as teclas mantêm o tamanho e a disposição QWERTY não muda.</td></tr>
+  <tr><th>Princípio</th><td><b>Lei de Fitts</b>: não reduzir os alvos que se usam mais. <b>Consistência</b> com a referência, para que a diferença entre condições seja só a barra.</td></tr>
+  <tr><th>Efeito e medida</th><td>Nenhum efeito pretendido. Serve para controlar a comparação: as taxas de erro (<code>error_pct</code>, <code>extra_backspaces</code>) não devem piorar por causa do espaçamento.</td></tr>
+  <tr><th>Custos</th><td>Com menos espaço entre linhas, há mais risco de clicar na linha vizinha.</td></tr>
+</table>
+
+<h2>Métricas adicionais (our-script.js)</h2>
+<ul>
+  <li><code>extra_suggestion_selections</code>: número de sugestões escolhidas por ensaio (0 no teclado de referência). Mostra se a barra foi usada, o que é necessário para interpretar qualquer diferença em PPM.</li>
+  <li><code>extra_backspaces</code>: número de correções por ensaio (o CSV de resumo não as inclui). Permite verificar o custo previsto de sugestões erradas.</li>
+</ul>
+
+<h2>Alternativa considerada e não escolhida — realce de letras</h2>
+<p>Experimentámos colorir de forma fixa as 8 letras mais frequentes (<i>a, e, o, s, r, i, n, d</i>) e considerámos o exemplo do enunciado, que realça as 3 letras prováveis seguintes com <code>state.nextLetters</code>. Não as escolhemos porque <b>não reduzem o número de ações</b>: cada letra continua a precisar de um movimento e de um clique, e o ganho dependeria só de uma procura visual mais rápida, pequeno para quem já conhece o QWERTY. O realce fixo não acompanha o que se escreve. O realce dinâmico muda a cada letra, pode distrair e indica letras erradas quando a previsão falha. Nos testes, o realce não fez grande diferença: todos estamos bastante familiarizados com o QWERTY.</p>
+
+<h2>Limitações conhecidas</h2>
+<p>As previsões vêm só das frases de treino, um vocabulário pequeno. As frases são provérbios conhecidos, e os participantes podem completá-los de memória nas duas condições. As observações informais serviram apenas para melhorar a solução e não são resultados da avaliação.</p>
+
+<h2>Utilização de IA</h2>
+<p>Usámos um assistente de IA (Claude) para rever o código, implementar o espaço automático e as duas métricas, estimar a cobertura das sugestões e redigir uma primeira versão deste documento e do plano. Verificámos o código com uma sessão de teste completa, exportando o CSV e confirmando que as colunas <code>extra_</code> têm valores coerentes. Também revimos e corrigimos o texto em grupo.</p>
+
+</body>
+</html>

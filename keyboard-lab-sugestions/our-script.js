@@ -32,8 +32,9 @@ window.StudentKeyboard = {
       button.addEventListener('click', () => {
         const word = button.dataset.word;
         if (!word) return;
-        api.replaceLastWord(word);
         api.logEvent('suggestion_selected', word);
+        api.replaceLastWord(word);
+        api.insert(' '); // Completes the chosen word: saves pressing Space.
       });
       suggestions.append(button);
     }
@@ -61,10 +62,16 @@ window.StudentKeyboard = {
   // column, for BOTH keyboards. They run after timing stops, not during entry.
   // See METRICS.md for the snapshot fields and a complete example.
   metrics: {
-    // Uncomment to add your own column:
-    // backspaces(data) {
-    //   return data.events.filter(event => event.operation === 'backspace').length;
-    // }
+    // Number of times the participant picked a suggestion (0 on the baseline).
+    suggestion_selections(data) {
+      return data.events.filter(
+        event => event.operation === 'custom_suggestion_selected'
+      ).length;
+    },
+    // Corrections made: shows whether suggestions lead to more errors.
+    backspaces(data) {
+      return data.events.filter(event => event.operation === 'backspace').length;
+    },
   },
 
   key(label, action, extra = '') {
@@ -77,7 +84,7 @@ window.StudentKeyboard = {
     return button;
   },
   update(root, state) {
-    // Manter o comportamento da tecla Concluir.
+    // Keep the Concluir (finish) key behaviour.
     root.querySelector('[data-action="finish"]').disabled = !state.hasStarted;
     const prefix = state.text.slice(state.text.lastIndexOf(' ') + 1);
     const matches = commonWordSuggestions(prefix);
