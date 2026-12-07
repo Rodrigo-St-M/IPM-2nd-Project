@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Keyboard Lab — experiência de escrita</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="our-style.css" />
+  </head>
+  <body>
+    <main>
+      <!-- Researcher setup and local data exports. Not visible during entry. -->
+      <section id="setup-screen" class="screen researcher">
+        <p class="eyebrow">IPM · PROJETO EXPERIMENTAL</p>
+        <h1>Keyboard Lab</h1>
+        <p class="intro">Defina a prática e os ensaios de avaliação antes de começar.</p>
+        <form id="setup-form" class="panel">
+          <h2>Preparar a sessão</h2>
+          <div class="fields">
+            <label>
+              Grupo
+              <input id="group" value="1" maxlength="30" required />
+            </label>
+            <label>
+              Versão do desenho
+              <input id="design-version" value="v1" maxlength="40" required />
+            </label>
+            <label>
+              Código do participante
+              <input
+                id="participant-code"
+                placeholder="P001"
+                maxlength="40"
+                autocomplete="off"
+                required
+              />
+            </label>
+            <label>
+              Número sequencial do participante
+              <input
+                id="participant-number"
+                type="number"
+                min="1"
+                max="99999"
+                value="1"
+                required
+              />
+            </label>
+            <label>
+              É estudante desta unidade curricular?
+              <select id="class-member">
+                <option value="yes">Sim</option>
+                <option value="no">Não</option>
+              </select>
+            </label>
+            <label>
+              Dispositivo de entrada
+              <select id="input-device">
+                <option value="mouse">Rato / trackpad</option>
+                <option value="touch">Ecrã tátil</option>
+              </select>
+            </label>
+            <label class="wide">
+              Referência do procedimento de consentimento
+              <input
+                id="consent-procedure"
+                placeholder="Ex.: folha de informação e consentimento — versão 1"
+                maxlength="120"
+                required
+              />
+            </label>
+            <!-- These counts apply equally to both keyboards for this participant. -->
+            <label>
+              Práticas por teclado
+              <input
+                id="practice-count"
+                type="number"
+                min="0"
+                max="5"
+                value="1"
+                required
+              />
+            </label>
+            <label>
+              Ensaios de avaliação por teclado
+              <input id="trial-count" type="number" min="1" max="12" value="3" required />
+            </label>
+          </div>
+          <p class="hint">
+            Recomendado:
+            <strong>1 prática e 3 ensaios de avaliação por teclado</strong>
+            (8 frases no total). Use os mesmos valores para todos os participantes do
+            estudo.
+          </p>
+          <label class="check">
+            <input type="checkbox" id="consent" required />
+            Confirmei que o participante recebeu a informação e deu consentimento, segundo
+            o procedimento definido para o estudo.
+          </label>
+          <p class="hint">
+            Sem nomes ou assinaturas nesta aplicação. Use números consecutivos para
+            equilibrar a ordem dos teclados. Mantenha o dispositivo e as condições de
+            teste consistentes.
+          </p>
+          <button class="primary" type="submit">Preparar participante</button>
+          <p id="setup-error" role="alert"></p>
+        </form>
+        <section id="recovery" class="panel" hidden>
+          <h2>Existe uma sessão por terminar</h2>
+          <p id="recovery-text"></p>
+          <p class="hint">
+            Retomar repete apenas a frase interrompida. A tentativa anterior fica
+            identificada nos CSVs.
+          </p>
+          <div class="actions">
+            <button id="resume">Retomar sessão</button>
+            <button id="abandon">Terminar como incompleta</button>
+          </div>
+        </section>
+        <section class="panel">
+          <h2>Dados neste navegador</h2>
+          <p id="archive-count"></p>
+          <div class="actions">
+            <button id="export-all-summary">Exportar todos · resumo CSV</button>
+          </div>
+          <p class="hint">
+            Descarregue o resumo CSV após cada participante. Os eventos são opcionais. Os
+            dados ficam apenas neste navegador; não são enviados para um servidor.
+          </p>
+          <details>
+            <summary>Dados detalhados (opcional)</summary>
+            <button id="export-all-events">Exportar todos · eventos CSV</button>
+          </details>
+        </section>
+      </section>
+      <section id="between-screen" class="screen researcher" hidden>
+        <p class="eyebrow" id="between-progress"></p>
+        <h1 id="between-title"></h1>
+        <div class="panel">
+          <p id="between-message" class="intro"></p>
+          <p>
+            Copie a frase usando apenas o teclado no ecrã. Escreva tão depressa e
+            corretamente quanto possível. Pode apagar e corrigir; também pode concluir com
+            erros.
+          </p>
+          <p>
+            A contagem começa na primeira ação no teclado e termina ao selecionar
+            <strong>Concluir</strong>
+            . Não há um limite de tempo.
+          </p>
+          <p id="block-message" class="hint"></p>
+          <button id="begin-trial" class="primary">Mostrar frase</button>
+        </div>
+      </section>
+      <!-- Trial screen: target phrase, transcription and keyboard only. -->
+      <section
+        id="trial-screen"
+        class="screen"
+        hidden
+        aria-label="Experiência de escrita"
+      >
+        <div class="writing-area">
+          <div class="text-line">
+            <span class="text-label">Frase</span>
+            <p id="target"></p>
+          </div>
+          <div class="text-line">
+            <span class="text-label">O seu texto</span>
+            <p id="transcription" aria-live="off"></p>
+          </div>
+        </div>
+        <div id="keyboard-frame">
+          <div id="keyboard" aria-label="Teclado no ecrã"></div>
+        </div>
+      </section>
+      <section id="complete-screen" class="screen researcher" hidden>
+        <p class="eyebrow">FIM DA SESSÃO</p>
+        <h1>Obrigado pela participação.</h1>
+        <div class="panel">
+          <p id="completion-message"></p>
+          <p>
+            Antes de preparar o próximo participante, descarregue os dados desta sessão.
+          </p>
+          <div class="actions">
+            <button id="export-summary" class="primary">Descarregar resumo CSV</button>
+          </div>
+          <p id="export-note" class="hint"></p>
+          <details>
+            <summary>Registo de eventos (opcional)</summary>
+            <p class="hint">Para análises adicionais fora da aplicação.</p>
+            <button id="export-events">Descarregar eventos CSV</button>
+          </details>
+          <button id="new-participant">Preparar próximo participante</button>
+        </div>
+      </section>
+      <section id="error-screen" class="screen researcher" hidden>
+        <h1>A sessão foi interrompida.</h1>
+        <div class="panel">
+          <p id="fatal-message" role="alert"></p>
+          <p>
+            Os dados disponíveis continuam na memória desta página. Descarregue-os antes
+            de fechar ou recarregar.
+          </p>
+          <div class="actions">
+            <button id="emergency-summary">Resumo CSV</button>
+            <button id="emergency-events">Eventos CSV</button>
+            <button id="return-setup">Voltar à preparação</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Plain scripts also work when index.html is opened directly, without a server. -->
+    <script src="corpus.js"></script>
+    <script src="core.js"></script>
+    <script src="our-script.js"></script>
+    <script src="engine.js"></script>
+  </body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Grupo 03 — Justificação das alterações</title>
+<style>
+  @page { size: A4; margin: 12mm 13mm; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 9pt; line-height: 1.3; color: #1d2a24; margin: 0; }
+  h1 { font-size: 15pt; margin: 0 0 1mm; color: #1f4d39; }
+  .sub { color: #556; margin: 0 0 2.5mm; font-size: 9pt; }
+  h2 { font-size: 10.5pt; color: #1f4d39; margin: 3mm 0 1.2mm; border-bottom: 1px solid #c9d8ce; padding-bottom: .6mm; }
+  p { margin: 0 0 1.4mm; }
+  .figs { display: flex; gap: 4mm; }
+  figure { margin: 0; flex: 1; }
+  figcaption { font-size: 8pt; color: #445; margin-top: .8mm; }
+  .wrap { position: relative; }
+  .wrap img { width: 100%; display: block; border: 1px solid #ccd; }
+  .tag { position: absolute; background: #c0392b; color: #fff; font-weight: 700; font-size: 7.5pt;
+         width: 4.2mm; height: 4.2mm; border-radius: 50%; text-align: center; line-height: 4.2mm; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.4pt; }
+  th, td { border: 1px solid #c9d8ce; padding: 1mm 1.5mm; vertical-align: top; text-align: left; }
+  th { background: #e8f0ea; width: 20mm; }
+  .hyp { background: #eef5f0; border-left: 3px solid #36704b; padding: 1.5mm 2.4mm; margin: 1mm 0 1.5mm; }
+  .todo { background: #fff3b0; padding: 0 1mm; }
+  .num { border-collapse: collapse; width: auto; margin: .5mm 0 1mm; }
+  .num td, .num th { padding: .5mm 2mm; width: auto; }
+  ul { margin: 0 0 1.4mm 4.5mm; padding: 0; }
+  li { margin-bottom: .5mm; }
+  .page2 { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>Projeto B — Justificação das alterações</h1>
+<p class="sub">Grupo 03 · Versão avaliada: <b>g03-rato-v1</b> · Ficheiros alterados: our-script.js, our-style.css</p>
+
+<h2>Referência e proposta</h2>
+<div class="figs">
+  <figure>
+    <div class="wrap"><img src="img/kb_baseline.png" alt="Teclado QWERTY de referência"></div>
+    <figcaption><b>Referência</b>: QWERTY fixo, não alterado. As teclas medem 75 × 49 px e o Espaço fica isolado na 4.ª linha.</figcaption>
+  </figure>
+  <figure>
+    <div class="wrap">
+      <img src="img/kb_mouse.png" alt="Teclado proposto: grelha otimizada para o rato">
+      <span class="tag" style="left:3.2%; top:11%">6</span>
+      <span class="tag" style="left:1%; top:20%">1</span>
+      <span class="tag" style="left:39.5%; top:40%">2</span>
+      <span class="tag" style="left:56.5%; top:20%">5</span>
+      <span class="tag" style="left:94.5%; top:20%">4</span>
+      <span class="tag" style="left:1%; top:79%">3</span>
+    </div>
+    <figcaption><b>Proposta</b>, depois de «quem c». <b>1</b> letras otimizadas para um único ponteiro; <b>2</b> Espaço no centro; <b>3</b> grelha 3 × 10 sem 4.ª linha, com teclas de 81 × 66 px; <b>4</b> Apagar e Concluir nos cantos; <b>5</b> 3 letras prováveis realçadas; <b>6</b> sugestões de palavras.</figcaption>
+  </figure>
+</div>
+
+<h2>Hipótese do grupo</h2>
+<div class="hyp">Esperamos que uma <b>disposição otimizada para o rato</b> reduza a <b>distância percorrida pelo ponteiro</b> e aumente a <b>velocidade (PPM)</b>, porque as letras e os pares de letras mais frequentes e o Espaço ficam juntos e as teclas são maiores (lei de Fitts), podendo aumentar o <b>tempo de procura visual</b> e os <b>erros</b> enquanto a disposição ainda é desconhecida.</div>
+
+<h2>Alteração 1 — Disposição das teclas otimizada para um único ponteiro</h2>
+<table>
+  <tr><th>Problema</th><td>O QWERTY foi pensado para escrever com dez dedos, mas com o rato há só um ponteiro e cada letra obriga a deslocá-lo desde a anterior. Letras frequentes em português estão afastadas (<i>a</i> num extremo, <i>o</i> no outro), e o Espaço, cerca de 1 em cada 5 caracteres, está sozinho na última linha.</td></tr>
+  <tr><th>Modificação</th><td>As linhas desfasadas foram trocadas por uma <b>grelha de 3 × 10</b> (constante <code>LAYOUT</code>, CSS Grid). O <b>Espaço</b> fica no centro e ocupa 2 células. Apagar e Concluir passaram para os <b>cantos</b> e deixou de ser precisa a 4.ª linha, por isso as teclas ficaram maiores (≈81 × 66 px). A posição das letras foi calculada offline por <i>simulated annealing</i>, procurando a disposição com menor tempo de movimento previsto pela lei de Fitts. Para isso usaram-se os pares de letras das <b>74 frases de treino</b>. As letras raras (<i>k, w, y, x, j, z</i>) ficaram nos extremos.</td></tr>
+  <tr><th>Princípio</th><td><b>Lei de Fitts</b>: o tempo cresce com a distância e diminui com o tamanho do alvo. Os elementos mais usados ficam juntos (frequência e proximidade). Os cantos são posições protegidas para ações raras ou com custo, e reduzem o risco de terminar a frase sem querer.</td></tr>
+  <tr><th>Efeito e medida</th><td>Nova métrica <code>extra_pointer_distance</code>, em px por ensaio e por carácter na análise, e ainda <code>wpm</code> e <code>seconds</code>. Previsão do modelo em frases que não foram usadas na otimização (estimativa offline, sem validação empírica):
+    <table class="num"><tr><th></th><th>QWERTY</th><th>Proposta</th></tr>
+      <tr><td>distância / carácter</td><td>295 px</td><td>152 px (−48%)</td></tr>
+      <tr><td>tempo de movimento / carácter</td><td>498 ms</td><td>343 ms (−31%)</td></tr></table></td></tr>
+  <tr><th>Custos</th><td>A disposição é <b>desconhecida</b>, e a procura visual pode anular o ganho, sobretudo com apenas 1 frase de prática. Pode haver mais erros no início. O modelo ignora o tempo de procura e de decisão.</td></tr>
+  <tr><th>Nos testes</th><td>Nos testes internos no grupo, a disposição foi confusa no início, mas depois de algumas frases tornou-se fácil de perceber e a escrita pareceu mais rápida. É uma impressão informal, não um resultado, mas confirma o custo de aprendizagem previsto. Por isso a análise compara o 1.º e o 3.º ensaio medido.</td></tr>
+</table>
+
+<h2>Alteração 2 — Realce das 3 letras mais prováveis</h2>
+<table>
+  <tr><th>Problema</th><td>Com uma disposição nova, quem escreve tem de procurar cada letra, o que é o principal custo da Alteração 1.</td></tr>
+  <tr><th>Modificação</th><td>No <code>update</code>, as 3 letras com maior probabilidade em <code>state.nextLetters</code> recebem contorno e negrito (classe <code>likely</code>), sem mudar de posição nem de tamanho. A previsão usa só o texto escrito e o modelo de treino, nunca a frase-alvo.</td></tr>
+  <tr><th>Princípio</th><td><b>Orientar a atenção</b> e reduzir a procura visual: com 3 candidatas destacadas, encontra-se a letra mais depressa. Os alvos não se deslocam, por isso não se perde a memória espacial.</td></tr>
+  <tr><th>Efeito e medida</th><td>Menos tempo por carácter (<code>seconds</code>, <code>wpm</code>) nos ensaios medidos.</td></tr>
+  <tr><th>Custos</th><td>O realce muda a cada letra e pode distrair. Quando a previsão falha, aponta letras erradas.</td></tr>
+</table>
+
+<div class="page2"></div>
+
+<h2>Alteração 3 — Sugestões de palavras com espaço automático</h2>
+<table>
+  <tr><th>Problema</th><td>Os provérbios repetem muitas palavras (<i>quem, que, nao, de, cada…</i>), mas com o rato cada letra é um clique.</td></tr>
+  <tr><th>Modificação</th><td>Uma barra mostra as 3 palavras de treino mais frequentes que começam pelo prefixo atual. Um clique faz <code>replaceLastWord</code> e <code>insert(' ')</code>, completando a palavra e inserindo o espaço.</td></tr>
+  <tr><th>Princípio</th><td>Menos ações físicas (KLM). <b>Reconhecer em vez de recordar</b>. Alvos largos (≈30% da largura).</td></tr>
+  <tr><th>Efeito e medida</th><td><code>extra_suggestion_selections</code> e cliques por carácter = (<code>actions</code> − <code>extra_suggestion_selections</code>) / caracteres de <code>typed</code>. Um clique numa sugestão conta como 2 edições. Estimativa offline: 46% das palavras chegam a ser sugeridas, o que permite poupar até ≈15% dos cliques em letras.</td></tr>
+  <tr><th>Custos e testes</th><td>Mais olhares para a barra, e escolhas erradas obrigam a apagar. Num teste interno com um punhado de frases (não incluído no estudo), as sugestões foram usadas em cada frase (1 a 4), mas também houve correções (0 a 4). Por isso medimos <code>extra_backspaces</code>.</td></tr>
+</table>
+
+<h2>Métricas adicionais (our-script.js, calculadas depois de cada ensaio, nos dois teclados)</h2>
+<ul>
+  <li><code>extra_pointer_distance</code>: soma das distâncias, em px, entre cliques consecutivos, calculada a partir das coordenadas registadas. Mede diretamente o mecanismo da hipótese.</li>
+  <li><code>extra_suggestion_selections</code>: número de sugestões escolhidas. Mostra se a barra foi usada.</li>
+  <li><code>extra_backspaces</code>: número de correções. Mede o custo previsto em erros (o CSV de resumo não inclui este valor).</li>
+</ul>
+
+<h2>Alternativas consideradas e não escolhidas</h2>
+<ul>
+  <li><b>QWERTY compacto</b> (mesma ordem, teclas grandes, Espaço no centro): mantinha a familiaridade, mas com o mesmo modelo só reduzia o tempo de movimento em <b>≈10%</b>, e a <b>distância não diminuía</b> (305 px contra 295 px), porque as letras frequentes continuavam espalhadas. Não resolvia o problema do ponteiro único.</li>
+  <li><b>Sugestões sobre o QWERTY</b> (a nossa versão anterior): o professor considerou-a pouco ambiciosa, porque mantinha a disposição pensada para duas mãos. Mantivemos as sugestões como Alteração 3.</li>
+  <li><b>Realce fixo das letras mais frequentes</b>: testámos cores fixas no QWERTY e não fizeram grande diferença, porque todos conhecemos bem o QWERTY. Na disposição nova, as letras frequentes já estão juntas no centro, por isso um realce fixo pouco acrescentava. Preferimos o realce dinâmico, que indica a letra seguinte provável.</li>
+</ul>
+
+<h2>Limitações conhecidas</h2>
+<p>A disposição e as previsões vêm só das 74 frases de treino, um vocabulário pequeno de provérbios. Os ganhos indicados são previsões de um modelo, não resultados. Com apenas 1 frase de prática, o estudo mede sobretudo o desempenho inicial numa disposição nova. As observações informais serviram apenas para melhorar a solução.</p>
+
+<h2>Utilização de IA</h2>
+<p>Usámos um assistente de IA (Claude) no código (grelha, realce, sugestões e métricas), no script de otimização da disposição e na primeira versão dos documentos. Testámos o código em sessões completas, com exportação do CSV, e revimos o texto em grupo.</p>
+
+</body>
+</html>
