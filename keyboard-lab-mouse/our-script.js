@@ -1,16 +1,16 @@
 /* STUDENT FILE 1/2. Edit this file and our-style.css only.
  * Never use the target or evaluation/practice corpus in the live keyboard.
  * Post-trial metric functions may analyse the target after timing stops.
- * State: { text, nextLetters, hasStarted }. Predictions use TRAINING phrases only.
+ * State: { text, hasStarted }.
  * API: insert(string), backspace(), replaceLastWord(word), finish(), getState(), logEvent(name, value).
  * Every insertion/replacement must follow a deliberate participant action.
  */
 let commonWords = [];
 // Rows of the redesigned keyboard. 'Espaço' spans two columns (see our-style.css).
 const LAYOUT = [
-  ['j', 'g', 'i', 'd', 'r', 'e', 'u', 'q', 'w', 'Apagar'],
-  ['f', 'l', 'n', 'a', 'Espaço', 'm', 'b', 'x', 'k'],
-  ['z', 'h', 't', 'c', 'o', 's', 'p', 'v', 'y', 'Concluir'],
+  ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
+  ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'Apagar'],
+  ['z', 'x', 'c', 'v', 'Espaço', 'b', 'n', 'm', 'Concluir'],
 ];
 
 window.StudentKeyboard = {
@@ -64,7 +64,183 @@ window.StudentKeyboard = {
     }
     root.append(grid);
 
-    return () => {}; // Remove any timers or document/window listeners you add.
+    const unlockButton = document.createElement('button');
+    unlockButton.type = 'button';
+    unlockButton.className = 'pointer-unlock';
+    unlockButton.textContent = '×';
+    unlockButton.setAttribute('aria-label', 'Sair do modo de rato limitado');
+    unlockButton.title = 'Sair do modo de rato limitado';
+    unlockButton.hidden = true;
+    unlockButton.addEventListener('click', () => document.exitPointerLock());
+    root.append(unlockButton);
+
+    const pointerCursor = document.createElement('span');
+    pointerCursor.className = 'pointer-cursor';
+    pointerCursor.setAttribute('aria-hidden', 'true');
+    pointerCursor.style.visibility = 'hidden';
+    root.append(pointerCursor);
+
+    let pointerLockAttempted = false;
+    let virtualX = 0;
+    let virtualY = 0;
+    let mouseDown = false;
+    let pressedButton = null;
+    let hoveredKey = null;
+    let dispatchingVirtualClick = false;
+
+    function updateCursor() {
+      pointerCursor.style.left = `${virtualX}px`;
+      pointerCursor.style.top = `${virtualY}px`;
+    }
+
+    function setVirtualPosition(x, y, bounds) {
+      const radius = pointerCursor.offsetWidth / 2;
+      virtualX = Math.max(radius, Math.min(bounds.width - radius, x));
+      virtualY = Math.max(radius, Math.min(bounds.height - radius, y));
+      updateCursor();
+      if (document.pointerLockElement === root) updateHoveredKey();
+    }
+
+    function buttonAtCursor() {
+      const bounds = root.getBoundingClientRect();
+      const target = document.elementFromPoint(bounds.left + virtualX, bounds.top + virtualY);
+      const button = target && target.closest('button');
+      return button && root.contains(button) ? button : null;
+    }
+
+    function updateHoveredKey() {
+      const button = buttonAtCursor();
+      const key = button && button.classList.contains('key') ? button : null;
+      if (hoveredKey === key) return;
+      if (hoveredKey) hoveredKey.classList.remove('virtual-hover');
+      hoveredKey = key;
+      if (hoveredKey) hoveredKey.classList.add('virtual-hover');
+    }
+
+    function clearHoveredKey() {
+      if (hoveredKey) hoveredKey.classList.remove('virtual-hover');
+      hoveredKey = null;
+    }
+
+    function clearPressedButton() {
+      if (pressedButton) pressedButton.classList.remove('virtual-pressed');
+      pressedButton = null;
+    }
+
+    function onClick(event) {
+      if (dispatchingVirtualClick || document.pointerLockElement === root) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      if (
+        pointerLockAttempted ||
+        event.pointerType === 'touch' ||
+        !event.target.closest('button') ||
+        typeof root.requestPointerLock !== 'function'
+      )
+        return;
+
+      pointerLockAttempted = true;
+      const bounds = root.getBoundingClientRect();
+      setVirtualPosition(event.clientX - bounds.left, event.clientY - bounds.top, bounds);
+      try {
+        const result = root.requestPointerLock();
+        if (result && typeof result.catch === 'function')
+          result.catch((error) => {
+            pointerLockAttempted = false;
+            console.warn('Could not lock the pointer to the keyboard.', error);
+          });
+      } catch (error) {
+        pointerLockAttempted = false;
+        console.warn('Could not lock the pointer to the keyboard.', error);
+      }
+    }
+
+    function onPointerLockChange() {
+      const locked = document.pointerLockElement === root;
+      pointerCursor.style.visibility = locked ? 'visible' : 'hidden';
+      unlockButton.hidden = !locked;
+      if (!locked) {
+        clearHoveredKey();
+        pointerLockAttempted = false;
+        mouseDown = false;
+        clearPressedButton();
+      } else {
+        updateHoveredKey();
+      }
+    }
+
+    function onPointerLockError() {
+      pointerLockAttempted = false;
+      console.warn('The browser did not allow the pointer to be locked.');
+    }
+
+    function onMouseMove(event) {
+      if (document.pointerLockElement !== root) return;
+      const bounds = root.getBoundingClientRect();
+      setVirtualPosition(virtualX + event.movementX, virtualY + event.movementY, bounds);
+      if (mouseDown && pressedButton)
+        pressedButton.classList.toggle('virtual-pressed', buttonAtCursor() === pressedButton);
+    }
+
+    function onMouseDown(event) {
+      if (document.pointerLockElement !== root || event.button !== 0) return;
+      event.preventDefault();
+      event.stopPropagation();
+      mouseDown = true;
+      pressedButton = buttonAtCursor();
+      if (pressedButton) pressedButton.classList.add('virtual-pressed');
+    }
+
+    function onMouseUp(event) {
+      if (document.pointerLockElement !== root || event.button !== 0) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (!mouseDown) return;
+      mouseDown = false;
+      const button = buttonAtCursor();
+      const shouldClick = button && button === pressedButton;
+      clearPressedButton();
+      if (!shouldClick) return;
+      const bounds = root.getBoundingClientRect();
+      button.dispatchEvent(
+        new PointerEvent('pointerdown', {
+          bubbles: true,
+          cancelable: true,
+          pointerType: 'mouse',
+          clientX: bounds.left + virtualX,
+          clientY: bounds.top + virtualY,
+          button: 0,
+          buttons: 1,
+        }),
+      );
+      dispatchingVirtualClick = true;
+      try {
+        button.dispatchEvent(
+          new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 }),
+        );
+      } finally {
+        dispatchingVirtualClick = false;
+      }
+    }
+
+    root.addEventListener('click', onClick);
+    root.addEventListener('mousemove', onMouseMove);
+    root.addEventListener('mousedown', onMouseDown);
+    root.addEventListener('mouseup', onMouseUp);
+    document.addEventListener('pointerlockchange', onPointerLockChange);
+    document.addEventListener('pointerlockerror', onPointerLockError);
+
+    return () => {
+      root.removeEventListener('click', onClick);
+      root.removeEventListener('mousemove', onMouseMove);
+      root.removeEventListener('mousedown', onMouseDown);
+      root.removeEventListener('mouseup', onMouseUp);
+      document.removeEventListener('pointerlockchange', onPointerLockChange);
+      document.removeEventListener('pointerlockerror', onPointerLockError);
+      if (document.pointerLockElement === root) document.exitPointerLock();
+    };
   },
   // Optional per-trial metrics. Each named function adds an extra_<name> CSV
   // column, for BOTH keyboards. They run after timing stops, not during entry.
@@ -122,16 +298,5 @@ window.StudentKeyboard = {
         .filter((word) => word.startsWith(currentPrefix) && word !== currentPrefix)
         .slice(0, 3);
     }
-
-    // The layout is new to participants, so mark the 3 most likely next
-    // letters (training-based prediction, not the target) to speed up search.
-    const likely = Object.entries(state.nextLetters)
-      .filter(([letter]) => letter !== ' ')
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 3)
-      .map(([letter]) => letter);
-    root.querySelectorAll('.key-grid [data-letter]').forEach((key) => {
-      key.classList.toggle('likely', likely.includes(key.dataset.letter));
-    });
   },
 };
