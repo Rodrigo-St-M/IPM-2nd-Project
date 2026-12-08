@@ -1,0 +1,154 @@
+/* STUDENT FILE 2/2. Scope every selector to #keyboard.design.
+ * Keep the fixed keyboard area and the target/transcription unchanged.
+ * The initial design intentionally matches the independent baseline.
+ */
+#keyboard.design .key {
+  /* Experiment with key dimensions, colour, layout and interaction feedback. */
+}
+
+#keyboard.design .word-suggestions {
+  display: flex;
+  flex: 0 0 36px;
+  justify-content: center;
+  gap: 7px;
+}
+
+#keyboard.design .word-suggestion {
+  width: 30%;
+  min-width: 0;
+  height: 36px;
+  padding: 4px 8px;
+  overflow: hidden;
+  border: 1px solid #9db9a5;
+  border-radius: 7px;
+  background: #d7e8da;
+  color: #204b38;
+  font-size: 15px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 #afc8b4;
+  touch-action: manipulation;
+}
+
+#keyboard.design .word-suggestion:active {
+  background: #b9d8c0;
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #afc8b4;
+}
+
+/* Mouse layout: one compact 3 x 10 grid instead of staggered QWERTY rows.
+ * Keys are larger (about 81 x 66 px instead of 75 x 49 px) and closer together,
+ * so each movement is shorter and each target is bigger (Fitts' law). */
+#keyboard.design {
+  position: relative;
+  width: calc(100% + 30px);
+  height: calc(100% + 30px);
+  margin: -15px;
+  gap: 0;
+}
+
+#keyboard.design .key-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 0;
+}
+
+#keyboard.design .key-grid .key {
+  width: auto;
+  height: auto;
+  font-size: 23px;
+}
+
+#keyboard.design .key-grid .key.space {
+  grid-column: span 2;
+  font-size: 15px;
+}
+
+#keyboard.design .key-grid .key.backspace,
+#keyboard.design .key-grid .key.finish {
+  font-size: 13px;
+}
+
+#keyboard.design .key[data-letter="a"],
+#keyboard.design .key[data-letter="e"],
+#keyboard.design .key[data-letter="o"],
+#keyboard.design .key[data-letter="s"],
+#keyboard.design .key[data-letter="r"],
+#keyboard.design .key[data-letter="i"],
+#keyboard.design .key[data-letter="n"] {
+  background: #d7e8da;
+}
+
+#keyboard.design .key:hover,
+#keyboard.design .key.virtual-hover {
+  border-color: #36704b;
+  background: #e8f0ea;
+  box-shadow: 0 3px 0 #9db9a5;
+}
+
+#keyboard.design .key:active {
+  background: #c3dfca;
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #bdcfc3;
+}
+
+#keyboard.design .key.virtual-pressed {
+  background: #c3dfca;
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #bdcfc3;
+}
+
+#keyboard.design .word-suggestion.virtual-pressed {
+  background: #b9d8c0;
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #afc8b4;
+}
+
+#keyboard.design .pointer-unlock {
+  position: absolute;
+  z-index: 2;
+  top: 4px;
+  left: 4px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #9db9a5;
+  border-radius: 6px;
+  background: #fff;
+  color: #204b38;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #afc8b4;
+}
+
+#keyboard.design .pointer-unlock.virtual-pressed {
+  background: #b9d8c0;
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #afc8b4;
+}
+
+#keyboard.design .pointer-cursor {
+  position: absolute;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #163f2a;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 70%);
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 600px) {
+  #keyboard.design {
+    width: calc(100% + 16px);
+    height: calc(100% + 16px);
+    margin: -8px;
+  }
+}

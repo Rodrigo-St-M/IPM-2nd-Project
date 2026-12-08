@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Grupo 03 — Plano e protocolo do estudo</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 8.6pt; line-height: 1.28; color: #1d2a24; margin: 0; }
+  h1 { font-size: 14pt; margin: 0 0 .5mm; color: #1f4d39; }
+  .sub { color: #556; margin: 0 0 2.5mm; font-size: 8.6pt; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #c9d8ce; padding: 1.1mm 1.6mm; vertical-align: top; text-align: left; }
+  th { background: #e8f0ea; width: 27mm; font-size: 8.6pt; }
+  p { margin: 0 0 1mm; }
+  ol, ul { margin: 0 0 .5mm 4mm; padding: 0; }
+  li { margin-bottom: .3mm; }
+  .todo { background: #fff3b0; padding: 0 1mm; }
+  code { font-size: 8pt; }
+</style>
+</head>
+<body>
+<h1>Projeto B — Plano e protocolo do estudo</h1>
+<p class="sub">Grupo 03 · Teclado avaliado: <b>g03-rato-v1</b> (grelha otimizada para o rato + realce de 3 letras prováveis + sugestões de palavras) vs. QWERTY de referência</p>
+
+<table>
+<tr><th>Questão e hipótese</th><td>
+<p><b>Questão:</b> com rato, um teclado com disposição otimizada para um único ponteiro permite escrever mais depressa do que o QWERTY, apesar de ser desconhecido?</p>
+<p><b>H1:</b> com o teclado proposto, a distância percorrida pelo ponteiro por carácter desce e as PPM sobem, porque as letras frequentes e o Espaço estão juntos e as teclas são maiores (Fitts). <b>H2 (custo):</b> a taxa de erro final e o número de correções não aumentam de forma relevante, apesar de a disposição ser nova.</p>
+</td></tr>
+
+<tr><th>Participantes</th><td>
+Pelo menos <b>20 participantes distintos</b>, adultos, que saibam usar rato. Ficam excluídos membros do grupo e os participantes do piloto. Recrutamento por conveniência (colegas de outros cursos, amigos e familiares), por contacto direto e mensagem em grupos de curso, sem incentivos. Registamos se a pessoa é estudante desta UC (campo da aplicação).
+</td></tr>
+
+<tr><th>Condições e tarefas</th><td>
+Desenho <b>intra-sujeitos</b>: cada pessoa usa os dois teclados. Por teclado: <b>1 prática + 3 ensaios medidos</b>, ou seja <b>8 frases</b> no total, selecionadas pelo motor (provérbios de 20–50 caracteres, um par por estrato de comprimento). Tarefa: copiar a frase apresentada o mais depressa e com o maior rigor possível e carregar em «Concluir».
+</td></tr>
+
+<tr><th>Ordem</th><td>
+Usamos o <b>número sequencial do participante</b> (1, 2, 3…), que define uma de 4 combinações: ordem dos teclados (referência→proposta ou proposta→referência) × atribuição A/B das frases. A recolha é em <b>blocos completos de 4</b> (números 1–20 = 5 blocos). Usamos <b>um só portátil</b>, com uma folha de registo partilhada onde se reserva cada número antes da sessão. Se, por imprevisto, for preciso um segundo dispositivo, divide-se por blocos inteiros (ex.: portátil A: 1–12, portátil B: 13–20), sem repetir números.
+</td></tr>
+
+<tr><th>Consentimento e instruções</th><td>
+<ol>
+<li>Entregar a <b>folha de informação e consentimento definida pelos docentes</b> e responder a dúvidas. O participante concorda antes de começar. Na aplicação regista-se apenas a referência do procedimento, sem nomes.</li>
+<li>Ler um <b>guião fixo</b>: «Vai escrever frases com dois teclados no ecrã, usando o rato. Copie cada frase o mais depressa e com o maior rigor possível. Pode corrigir com Apagar. Um dos teclados tem as letras noutra ordem, destaca algumas letras e mostra sugestões de palavras, que pode usar ou ignorar. Quando terminar, carregue em Concluir.»</li>
+<li>Durante a escrita, o investigador fica calado e afastado do ecrã e não dá dicas. Só responde a dúvidas técnicas entre frases.</li>
+</ol>
+</td></tr>
+
+<tr><th>Equipamento e ambiente</th><td>
+O mesmo portátil <span class="todo">[modelo, tamanho do ecrã]</span>, o mesmo <b>rato externo USB</b> e o mesmo navegador <span class="todo">[Edge/Chrome, versão]</span>, com zoom a 100%, janela maximizada e notificações desligadas. A sala é silenciosa <span class="todo">[local]</span>, com o participante sentado à secretária. Em todas as sessões e nas duas condições mantêm-se iguais: dispositivo, rato, sensibilidade do cursor, iluminação, posição, guião e investigador presente. Na aplicação escolhe-se «Rato / trackpad».
+</td></tr>
+
+<tr><th>Medidas e registo</th><td>
+Colunas do CSV de resumo. <b>Eficiência:</b> <code>wpm</code>, <code>seconds</code>, <b>distância do ponteiro por carácter</b> = <code>extra_pointer_distance</code> / caracteres de <code>typed</code> e <b>cliques por carácter</b> = (<code>actions</code> − <code>extra_suggestion_selections</code>) / nº de caracteres de <code>typed</code>, porque um clique numa sugestão conta como 2 edições. <b>Erro:</b> <code>error_pct</code> (distância de edição final) e <code>extra_backspaces</code>. <b>Adicionais:</b> <code>extra_pointer_distance</code>, <code>extra_suggestion_selections</code> (uso da barra) e <code>extra_backspaces</code>.<br>
+Códigos <b>P01–P20</b> (piloto: <b>PIL1, PIL2</b>, com uma versão própria, «g03-piloto»). No fim de cada sessão: exportar o <b>CSV de resumo</b> (e o de eventos), sem mudar o nome original do ficheiro. Copiar para a pasta partilhada do grupo e para uma <b>cópia de segurança</b> (disco externo ou segunda nuvem). Os CSVs originais nunca são editados: a análise faz-se sobre cópias.
+</td></tr>
+
+<tr><th>Piloto e imprevistos</th><td>
+<b>Piloto</b> com 2 pessoas externas ao grupo, antes da recolha principal, para verificar a duração, as instruções e a exportação. Se o piloto levar a alterações, cria-se uma nova versão (ex.: v2) e atualizam-se a justificação e este plano. Os dados do piloto não entram na análise.<br>
+Numa <b>folha de incidentes</b> regista-se, para cada caso: código, número, hora, frase, o que aconteceu e a decisão tomada. <b>Interrupção:</b> «Retomar sessão» (só se repete a frase interrompida, que fica marcada nos CSVs). <b>Desistência:</b> «Terminar como incompleta». A sessão é guardada mas excluída da análise e recruta-se outra pessoa com o número seguinte, até ter 20 sessões completas em blocos de 4. Qualquer desvio ao protocolo é registado e reportado no relatório.
+</td></tr>
+
+<tr><th>Análise prevista</th><td>
+<ol>
+<li>Excluir as linhas com <code>phase = practice</code>.</li>
+<li>Para cada participante e cada condição (<code>baseline</code>/<code>design</code>), calcular a <b>média dos 3 ensaios medidos</b>. Resultado: 1 valor por pessoa e por condição (20 pares).</li>
+<li>Comparação <b>emparelhada</b> das diferenças proposta − referência para cada medida: teste t emparelhado se as diferenças forem aproximadamente normais (Shapiro-Wilk), caso contrário Wilcoxon de postos sinalizados (α = 0,05). Reportar médias/medianas, desvio-padrão, intervalo de confiança da diferença e gráfico de pares.</li>
+<li>Os ensaios nunca são tratados como observações independentes. O uso da barra (<code>extra_suggestion_selections</code>) é descrito para interpretar os resultados. Verifica-se ainda se a ordem dos teclados teve efeito. Como a disposição é nova, comparamos também, de forma descritiva, o 1.º e o 3.º ensaio medido do teclado proposto, para ver se há aprendizagem.</li>
+</ol>
+</td></tr>
+</table>
+</body>
+</html>
