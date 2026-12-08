@@ -1,0 +1,73 @@
+/* STUDENT FILE 2/2. Scope every selector to #keyboard.design.
+ * Keep the fixed keyboard area and the target/transcription unchanged.
+ * The initial design intentionally matches the independent baseline.
+ */
+#keyboard.design .key {
+  /* Experiment with key dimensions, colour, layout and interaction feedback. */
+}
+
+#keyboard.design .word-suggestions {
+  display: flex;
+  flex: 0 0 36px;
+  justify-content: center;
+  gap: 7px;
+}
+
+#keyboard.design .word-suggestion {
+  width: 30%;
+  min-width: 0;
+  height: 36px;
+  padding: 4px 8px;
+  overflow: hidden;
+  border: 1px solid #9db9a5;
+  border-radius: 7px;
+  background: #d7e8da;
+  color: #204b38;
+  font-size: 15px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 #afc8b4;
+  touch-action: manipulation;
+}
+
+#keyboard.design .word-suggestion:active {
+  background: #b9d8c0;
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #afc8b4;
+}
+
+/* QWERTY order on one compact 3 x 11 grid instead of staggered rows.
+ * Keys are taller (66 px instead of 49 px) and Space sits in the centre. */
+#keyboard.design {
+  gap: 6px;
+}
+
+#keyboard.design .key-grid {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  grid-template-rows: repeat(3, 66px);
+  gap: 6px;
+}
+
+#keyboard.design .key-grid .key {
+  width: auto;
+  height: auto;
+  font-size: 23px;
+}
+
+#keyboard.design .key-grid .key.space {
+  grid-column: span 2;
+  font-size: 15px;
+}
+
+#keyboard.design .key-grid .key.backspace,
+#keyboard.design .key-grid .key.finish {
+  font-size: 13px;
+}
+
+/* Likely next letters: a stronger border and bold text, without moving keys. */
+#keyboard.design .key-grid .key.likely {
+  border: 2px solid #36704b;
+  font-weight: 750;
+}
