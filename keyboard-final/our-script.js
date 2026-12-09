@@ -46,9 +46,8 @@ window.StudentKeyboard = {
     }
     root.append(suggestions);
 
-    // Single-pointer layout: 3 x 10 grid optimised offline (script kept outside the app)
-    // with Fitts' law on the TRAINING phrases only. Frequent letters and letter
-    // pairs sit next to each other and around a central Space key.
+    // QWERTY letter order on a compact 3 x 10 grid: no staggered rows, larger keys
+    // and Space in the middle of the bottom row, closer to the letters.
     const grid = document.createElement('div');
     grid.className = 'key-grid';
     for (const token of LAYOUT.flat()) {
@@ -87,6 +86,11 @@ window.StudentKeyboard = {
     let pressedButton = null;
     let hoveredKey = null;
     let dispatchingVirtualClick = false;
+    // Chromium on Windows sometimes reports bogus movementX/Y values while the
+    // pointer is locked (mainly the first event after locking and when it
+    // re-centres the hidden system cursor). Skipping them prevents cursor jumps.
+    const MAX_MOVEMENT_STEP = 200; // px in a single mousemove; real moves are far smaller
+    let skipNextMove = false;
 
     function updateCursor() {
       pointerCursor.style.left = `${virtualX}px`;
@@ -167,6 +171,7 @@ window.StudentKeyboard = {
         mouseDown = false;
         clearPressedButton();
       } else {
+        skipNextMove = true;
         updateHoveredKey();
       }
     }
@@ -178,6 +183,15 @@ window.StudentKeyboard = {
 
     function onMouseMove(event) {
       if (document.pointerLockElement !== root) return;
+      if (skipNextMove) {
+        skipNextMove = false;
+        return;
+      }
+      if (
+        Math.abs(event.movementX) > MAX_MOVEMENT_STEP ||
+        Math.abs(event.movementY) > MAX_MOVEMENT_STEP
+      )
+        return;
       const bounds = root.getBoundingClientRect();
       setVirtualPosition(virtualX + event.movementX, virtualY + event.movementY, bounds);
       if (mouseDown && pressedButton)

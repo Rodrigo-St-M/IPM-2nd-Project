@@ -38,8 +38,8 @@
 }
 
 /* Mouse layout: one compact 3 x 10 grid instead of staggered QWERTY rows.
- * Keys are larger (about 81 x 66 px instead of 75 x 49 px) and closer together,
- * so each movement is shorter and each target is bigger (Fitts' law). */
+ * The grid fills the whole keyboard area with no gaps, so keys are as large as
+ * possible and each target is bigger (Fitts' law). */
 #keyboard.design {
   position: relative;
   width: calc(100% + 30px);
