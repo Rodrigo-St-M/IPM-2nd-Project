@@ -152,8 +152,12 @@
   border-radius: 50%;
   background: rgb(255 255 255 / 70%);
   box-shadow: 0 0 0 2px rgb(255 255 255 / 70%);
+  top: 0;
+  left: 0;
   pointer-events: none;
+  /* Position is set by our-script.js with transform (cheaper than left/top). */
   transform: translate(-50%, -50%);
+  will-change: transform;
 }
 
 @media (max-width: 600px) {

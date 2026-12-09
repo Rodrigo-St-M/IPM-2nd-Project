@@ -20,12 +20,12 @@
 </head>
 <body>
 <h1>Projeto B — Plano e protocolo do estudo</h1>
-<p class="sub">Grupo 03 · Teclado avaliado: <b>g03-sugestoes-v1</b> (QWERTY + barra de 3 sugestões de palavras com espaço automático) vs. QWERTY de referência</p>
+<p class="sub">Grupo 03 · Teclado avaliado: <b><span class="todo">[nome da versão final, ex.: g03-final-v1]</span></b> (QWERTY em grelha com teclas grandes, rato preso ao teclado e sugestões de palavras) vs. QWERTY de referência</p>
 
 <table>
 <tr><th>Questão e hipótese</th><td>
-<p><b>Questão:</b> com rato, a barra de sugestões de palavras torna a escrita mais rápida e eficiente do que o QWERTY de referência, sem aumentar os erros?</p>
-<p><b>H1:</b> com o teclado proposto, os cliques por carácter descem e as PPM sobem, porque um clique completa a palavra e insere o espaço. <b>H2 (custo):</b> a taxa de erro final e o número de correções não aumentam de forma relevante.</p>
+<p><b>Questão:</b> com rato, um QWERTY em grelha com teclas maiores e o cursor preso ao teclado permite escrever mais depressa do que o QWERTY de referência, sem aumentar os erros?</p>
+<p><b>H1:</b> com o teclado proposto, as PPM sobem e o tempo por frase desce, porque as teclas maiores e as bordas que travam o cursor tornam cada clique mais rápido (Fitts). <b>H2 (custo):</b> a taxa de erro final e o número de correções não aumentam de forma relevante, apesar de as teclas não terem espaço entre si.</p>
 </td></tr>
 
 <tr><th>Participantes</th><td>
@@ -43,7 +43,7 @@ Usamos o <b>número sequencial do participante</b> (1, 2, 3…), que define uma 
 <tr><th>Consentimento e instruções</th><td>
 <ol>
 <li>Entregar a <b>folha de informação e consentimento definida pelos docentes</b> e responder a dúvidas. O participante concorda antes de começar. Na aplicação regista-se apenas a referência do procedimento, sem nomes.</li>
-<li>Ler um <b>guião fixo</b>: «Vai escrever frases com dois teclados no ecrã, usando o rato. Copie cada frase o mais depressa e com o maior rigor possível. Pode corrigir com Apagar. Num dos teclados aparecem sugestões de palavras acima das teclas, que pode usar ou ignorar. Quando terminar, carregue em Concluir.»</li>
+<li>Ler um <b>guião fixo</b>: «Vai escrever frases com dois teclados no ecrã, usando o rato. Copie cada frase o mais depressa e com o maior rigor possível. Pode corrigir com Apagar. Num dos teclados, depois do primeiro clique, o cursor fica dentro do teclado e aparecem sugestões de palavras, que pode usar ou ignorar. No fim de cada frase, carregue em Concluir: o cursor normal volta então a aparecer.»</li>
 <li>Durante a escrita, o investigador fica calado e afastado do ecrã e não dá dicas. Só responde a dúvidas técnicas entre frases.</li>
 </ol>
 </td></tr>
@@ -53,7 +53,7 @@ O mesmo portátil <span class="todo">[modelo, tamanho do ecrã]</span>, o mesmo 
 </td></tr>
 
 <tr><th>Medidas e registo</th><td>
-Colunas do CSV de resumo. <b>Eficiência:</b> <code>wpm</code>, <code>seconds</code> e <b>cliques por carácter</b> = (<code>actions</code> − <code>extra_suggestion_selections</code>) / nº de caracteres de <code>typed</code>, porque um clique numa sugestão conta como 2 edições. <b>Erro:</b> <code>error_pct</code> (distância de edição final) e <code>extra_backspaces</code>. <b>Adicionais:</b> <code>extra_suggestion_selections</code> (uso da barra) e <code>extra_backspaces</code>.<br>
+Colunas do CSV de resumo. <b>Eficiência:</b> <code>wpm</code>, <code>seconds</code>, <b>distância do cursor por carácter</b> = <code>extra_pointer_distance</code> / caracteres de <code>typed</code> e <b>cliques por carácter</b> = (<code>actions</code> − <code>extra_suggestion_selections</code>) / nº de caracteres de <code>typed</code>, porque um clique numa sugestão conta como 2 edições. <b>Erro:</b> <code>error_pct</code> (distância de edição final) e <code>extra_backspaces</code>. <b>Adicionais:</b> <code>extra_pointer_distance</code>, <code>extra_suggestion_selections</code> (uso da barra) e <code>extra_backspaces</code>.<br>
 Códigos <b>P01–P20</b> (piloto: <b>PIL1, PIL2</b>, com uma versão própria, «g03-piloto»). No fim de cada sessão: exportar o <b>CSV de resumo</b> (e o de eventos), sem mudar o nome original do ficheiro. Copiar para a pasta partilhada do grupo e para uma <b>cópia de segurança</b> (disco externo ou segunda nuvem). Os CSVs originais nunca são editados: a análise faz-se sobre cópias.
 </td></tr>
 

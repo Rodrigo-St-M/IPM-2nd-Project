@@ -89,20 +89,45 @@ window.StudentKeyboard = {
     // Chromium on Windows sometimes reports bogus movementX/Y values while the
     // pointer is locked (mainly the first event after locking and when it
     // re-centres the hidden system cursor). Skipping them prevents cursor jumps.
-    const MAX_MOVEMENT_STEP = 200; // px in a single mousemove; real moves are far smaller
+    // A step is treated as bogus only if it is large AND much larger than the
+    // recent movement: real fast moves build up gradually, browser glitches do not.
+    const MAX_MOVEMENT_STEP = 200;
     let skipNextMove = false;
+    let recentStep = 0; // smoothed size of recent movement steps (px)
+    // Movements are accumulated and applied once per animation frame, so the
+    // browser does not recalculate the layout on every mouse event.
+    let pendingX = 0;
+    let pendingY = 0;
+    let frameRequest = 0;
+    let cursorRadius = 0;
 
     function updateCursor() {
-      pointerCursor.style.left = `${virtualX}px`;
-      pointerCursor.style.top = `${virtualY}px`;
+      // transform only moves the cursor on screen, without a layout pass.
+      pointerCursor.style.transform =
+        `translate(${virtualX}px, ${virtualY}px) translate(-50%, -50%)`;
     }
 
     function setVirtualPosition(x, y, bounds) {
-      const radius = pointerCursor.offsetWidth / 2;
-      virtualX = Math.max(radius, Math.min(bounds.width - radius, x));
-      virtualY = Math.max(radius, Math.min(bounds.height - radius, y));
+      if (!cursorRadius) cursorRadius = pointerCursor.offsetWidth / 2;
+      virtualX = Math.max(cursorRadius, Math.min(bounds.width - cursorRadius, x));
+      virtualY = Math.max(cursorRadius, Math.min(bounds.height - cursorRadius, y));
       updateCursor();
       if (document.pointerLockElement === root) updateHoveredKey();
+    }
+
+    // Applies the movement accumulated since the last frame.
+    function flushMovement() {
+      if (frameRequest) {
+        cancelAnimationFrame(frameRequest);
+        frameRequest = 0;
+      }
+      if (!pendingX && !pendingY) return;
+      const bounds = root.getBoundingClientRect();
+      setVirtualPosition(virtualX + pendingX, virtualY + pendingY, bounds);
+      pendingX = 0;
+      pendingY = 0;
+      if (mouseDown && pressedButton)
+        pressedButton.classList.toggle('virtual-pressed', buttonAtCursor() === pressedButton);
     }
 
     function buttonAtCursor() {
@@ -170,9 +195,12 @@ window.StudentKeyboard = {
         clearHoveredKey();
         pointerLockAttempted = false;
         mouseDown = false;
+        pendingX = 0;
+        pendingY = 0;
         clearPressedButton();
       } else {
         skipNextMove = true;
+        recentStep = 0;
         updateHoveredKey();
       }
     }
@@ -188,21 +216,23 @@ window.StudentKeyboard = {
         skipNextMove = false;
         return;
       }
-      if (
-        Math.abs(event.movementX) > MAX_MOVEMENT_STEP ||
-        Math.abs(event.movementY) > MAX_MOVEMENT_STEP
-      )
-        return;
-      const bounds = root.getBoundingClientRect();
-      setVirtualPosition(virtualX + event.movementX, virtualY + event.movementY, bounds);
-      if (mouseDown && pressedButton)
-        pressedButton.classList.toggle('virtual-pressed', buttonAtCursor() === pressedButton);
+      const step = Math.hypot(event.movementX, event.movementY);
+      if (step > MAX_MOVEMENT_STEP && step > 8 * recentStep + 40) return;
+      recentStep = 0.7 * recentStep + 0.3 * step;
+      pendingX += event.movementX;
+      pendingY += event.movementY;
+      if (!frameRequest)
+        frameRequest = requestAnimationFrame(() => {
+          frameRequest = 0;
+          flushMovement();
+        });
     }
 
     function onMouseDown(event) {
       if (document.pointerLockElement !== root || event.button !== 0) return;
       event.preventDefault();
       event.stopPropagation();
+      flushMovement(); // press exactly where the cursor is now
       mouseDown = true;
       pressedButton = buttonAtCursor();
       if (pressedButton) pressedButton.classList.add('virtual-pressed');
@@ -212,6 +242,7 @@ window.StudentKeyboard = {
       if (document.pointerLockElement !== root || event.button !== 0) return;
       event.preventDefault();
       event.stopPropagation();
+      flushMovement(); // release exactly where the cursor is now
       if (!mouseDown) return;
       mouseDown = false;
       const button = buttonAtCursor();
@@ -254,6 +285,7 @@ window.StudentKeyboard = {
       root.removeEventListener('mouseup', onMouseUp);
       document.removeEventListener('pointerlockchange', onPointerLockChange);
       document.removeEventListener('pointerlockerror', onPointerLockError);
+      if (frameRequest) cancelAnimationFrame(frameRequest);
       if (document.pointerLockElement === root) document.exitPointerLock();
     };
   },
