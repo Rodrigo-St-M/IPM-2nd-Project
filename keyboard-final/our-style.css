@@ -126,6 +126,17 @@
   box-shadow: 0 2px 0 #afc8b4;
 }
 
+#keyboard.design .pointer-unlock:hover,
+#keyboard.design .pointer-unlock.virtual-hover {
+  border-color: #36704b;
+  background: #e8f0ea;
+}
+
+#keyboard.design .word-suggestion.virtual-hover {
+  border-color: #36704b;
+  background: #c8e0cd;
+}
+
 #keyboard.design .pointer-unlock.virtual-pressed {
   background: #b9d8c0;
   transform: translateY(1px);
@@ -134,7 +145,7 @@
 
 #keyboard.design .pointer-cursor {
   position: absolute;
-  z-index: 1;
+  z-index: 3; /* Always above every button, including the unlock button. */
   width: 14px;
   height: 14px;
   border: 2px solid #163f2a;

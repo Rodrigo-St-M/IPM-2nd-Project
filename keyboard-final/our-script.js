@@ -113,8 +113,9 @@ window.StudentKeyboard = {
     }
 
     function updateHoveredKey() {
-      const button = buttonAtCursor();
-      const key = button && button.classList.contains('key') ? button : null;
+      // Any button under the virtual cursor (keys, suggestions, unlock) gets hover
+      // feedback, because the real :hover does not apply while the pointer is locked.
+      const key = buttonAtCursor();
       if (hoveredKey === key) return;
       if (hoveredKey) hoveredKey.classList.remove('virtual-hover');
       hoveredKey = key;
