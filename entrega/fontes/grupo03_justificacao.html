@@ -30,7 +30,7 @@
 <body>
 
 <h1>Projeto B — Justificação das alterações</h1>
-<p class="sub">Grupo 03 · Versão avaliada: <b><span class="todo">[nome da versão final, ex.: g03-final-v1]</span></b> · Ficheiros alterados: our-script.js, our-style.css</p>
+<p class="sub">Grupo 03 · Versão avaliada: <b>g03-final-v1</b> · Ficheiros alterados: our-script.js, our-style.css</p>
 
 <h2>Referência e proposta</h2>
 <div class="figs">
@@ -72,7 +72,7 @@
   <tr><th>Princípio</th><td><b>Lei de Fitts e bordas do ecrã</b>: como o cursor para na borda, as teclas dos extremos funcionam como alvos com profundidade infinita, e basta «atirar» o rato nessa direção. O realce sob o cursor dá <b>feedback</b> antes de clicar.</td></tr>
   <tr><th>Efeito e medida</th><td>Menos tempo por carácter (<code>seconds</code>, <code>wpm</code>), sobretudo nas teclas das bordas. Erros medidos com <code>error_pct</code> e <code>extra_backspaces</code>.</td></tr>
   <tr><th>Custos</th><td>É um comportamento novo. O navegador mostra um aviso «Prima Esc…», e ao soltar o rato o cursor real volta ao ponto onde foi preso (o JavaScript não o pode mover). A velocidade do cursor virtual pode diferir ligeiramente da do cursor normal.</td></tr>
-  <tr><th>Nos testes</th><td>Nos testes internos, o cursor dava <b>saltos</b> de vez em quando: o navegador envia valores de movimento falsos quando o rato fica preso. Passámos a ignorar o primeiro movimento e os movimentos de mais de 200 px num só evento. O cursor também ficava por baixo do botão ×, o que corrigimos. Confirmámos que o cursor real reaparece no ponto inicial ao soltar, e por isso explicamos isso nas instruções.</td></tr>
+  <tr><th>Nos testes</th><td>Nos testes internos, o cursor dava <b>saltos</b> de vez em quando: o navegador envia valores de movimento falsos quando o rato fica preso. Passámos a ignorar o primeiro movimento e os movimentos de mais de 200 px que sejam muito maiores do que os anteriores, e a atualizar o cursor uma vez por frame, porque no Firefox ainda parecia lento. O cursor também ficava por baixo do botão ×, o que corrigimos. Confirmámos que o cursor real reaparece no ponto inicial ao soltar, e por isso explicamos isso nas instruções.</td></tr>
 </table>
 
 <div class="page2"></div>
@@ -106,7 +106,7 @@
 </ul>
 
 <h2>Limitações conhecidas</h2>
-<p>As previsões e as sugestões vêm só das 74 frases de treino, um vocabulário pequeno de provérbios. Os ganhos indicados são previsões de um modelo, não resultados. Prender o rato altera a sensação de controlo, e os participantes têm apenas 1 frase de prática por teclado. As observações informais serviram apenas para melhorar a solução.</p>
+<p>As previsões e as sugestões vêm só das 74 frases de treino, um vocabulário pequeno de provérbios. Os ganhos indicados são previsões de um modelo, não resultados. Prender o rato altera a sensação de controlo, e os participantes têm apenas 1 frase de prática por teclado. O estudo decorre em casa de cada membro, com navegadores e ecrãs diferentes (portátil ou monitor externo), o que pode alterar a fluidez do cursor preso e aumentar a variação entre participantes. As observações informais serviram apenas para melhorar a solução.</p>
 
 <h2>Utilização de IA</h2>
 <p>Usámos um assistente de IA (Claude) no código (grelha, sugestões, métricas e correções do cursor preso), na análise com o modelo de Fitts e na primeira versão dos documentos. Testámos o código em sessões completas, com exportação do CSV, e revimos o texto em grupo.</p>
